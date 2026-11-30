@@ -90,7 +90,7 @@ func registerSandboxLifecycleTools(r *Registry) {
 		Name:   "create_sandbox",
 		Title:  "Create and start a sandbox",
 		Scopes: []string{scopes.SandboxWrite},
-		Description: "Creates a sandbox in a project and starts it, using a slot the customer already holds. It buys nothing. A slot holds one sandbox, running or stopped, so stopping a sandbox does not make room for a new one and destroying it does: with no free slot (no_free_slot, or sandbox_slot_holds_stopped when stopped sandboxes hold the slots), or at a cap, or while sandboxes are paused, it is refused and the answer says why; tell the customer that and do not retry in a loop. On a by-the-hour subscription this spends the customer's balance and needs the billing:spend permission, which no connection made through a consent screen can be granted: the answer is then billing_spend_required, nothing is created or charged, and the customer should use a monthly slot (sandbox:write is enough) or do it in the portal. A running sandbox costs the customer by the hour on an hourly plan, so stop it when you are done. Creation is rate limited per connection. " + sandboxrules.NameRule + " " +
+		Description: "Creates a sandbox in a project and starts it, using a slot the customer already holds. It buys nothing. A slot holds one sandbox, running or stopped, so stopping a sandbox does not make room for a new one and destroying it does (if this connection created that sandbox you may swap it yourself with recreate_sandbox, with no approval; for any other sandbox the customer destroys it with beaver sandbox destroy): with no free slot (no_free_slot, or sandbox_slot_holds_stopped when stopped sandboxes hold the slots), or at a cap, or while sandboxes are paused, it is refused and the answer says why; tell the customer that and do not retry in a loop. On a by-the-hour subscription this spends the customer's balance and needs the billing:spend permission, which no connection made through a consent screen can be granted: the answer is then billing_spend_required, nothing is created or charged, and the customer should use a monthly slot (sandbox:write is enough) or do it in the portal. A running sandbox costs the customer by the hour on an hourly plan, so stop it when you are done. Creation is rate limited per connection. " + sandboxrules.NameRule + " " +
 			"Send the same idempotencyKey if you retry, so one create is never two.",
 	}, func(ctx context.Context, deps *Deps, call *Call, in struct {
 		ProjectID      string `json:"projectId" jsonschema:"the project, from list_projects"`
@@ -123,7 +123,7 @@ func registerSandboxLifecycleTools(r *Registry) {
 		return &ObjectResult{
 			Summary:  "Sandbox created. Its status is in item.status.",
 			Item:     item,
-			NextStep: "Stop it with stop_sandbox when the work is done: a stopped sandbox keeps its disk and stops using the hourly allowance. On a by-the-hour subscription a stopped sandbox is deleted after about a day unless it is started again; item.deleteAfter, when present, is the date.",
+			NextStep: "Stop it with stop_sandbox when the work is done: a stopped sandbox keeps its disk and stops using the hourly allowance. This connection created this sandbox, so it may swap it for a fresh one later with recreate_sandbox, with no approval. On a by-the-hour subscription a stopped sandbox is deleted after about a day unless it is started again; item.deleteAfter, when present, is the date.",
 		}, nil
 	})
 
