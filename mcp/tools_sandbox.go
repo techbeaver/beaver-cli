@@ -69,6 +69,7 @@ type sandboxPurchaseInput struct {
 
 func registerSandboxTools(r *Registry) {
 	registerSandboxLifecycleTools(r)
+	registerSandboxRecreateTool(r)
 	registerSandboxStatementTools(r)
 	register(r, toolSpec{
 		Name:     "list_sandbox_plans",

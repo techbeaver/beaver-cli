@@ -203,7 +203,11 @@ func newSandboxDestroyCommand(env *Env) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "destroy ID",
 		Short: "Destroy a sandbox and everything on its disk",
-		Long: "Destroying needs your approval in a browser. --yes skips this CLI's prompt, not that approval.\n" +
+		Long: "Destroying needs your approval in a browser, except for a sandbox this same sign in created: that is\n" +
+			"destroyed at once, with no approval, at most 20 times an hour. If the platform still asks for approval\n" +
+			"(the hourly allowance is spent, or a person has taken over the desktop), nothing is destroyed and the\n" +
+			"browser approval starts as for any other sandbox. --yes skips this CLI's prompt, never a browser approval.\n" +
+			"To destroy one of your own and make a fresh one in a single step, use beaver sandbox recreate.\n" +
 			"To stop paying without losing the disk, use beaver sandbox stop.",
 		Args: cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -223,7 +227,7 @@ func newSandboxDestroyCommand(env *Env) *cobra.Command {
 			if err != nil {
 				return err
 			}
-			envelope, err := RunDestructive(cmd.Context(), env, s, DestructiveRequest{
+			envelope, err := destroySandbox(cmd, env, s, id, sb, DestructiveRequest{
 				Method: http.MethodDelete, Path: sandboxPath(id, ""),
 				Action: "destroy", ResourceType: "sandbox", ResourceID: id, ResourceName: id,
 				Preview: map[string]any{
@@ -240,7 +244,7 @@ func newSandboxDestroyCommand(env *Env) *cobra.Command {
 			return renderSandboxObject(env, envelope)
 		},
 	}
-	cmd.Flags().BoolVar(&assumeYes, "yes", false, "skip this CLI's prompt (the browser approval still applies)")
+	cmd.Flags().BoolVar(&assumeYes, "yes", false, "skip this CLI's prompt (a browser approval, where the platform asks for one, still applies)")
 	cmd.Flags().DurationVar(&wait, "wait", 0, "how long to wait for approval before exiting 6")
 	return cmd
 }

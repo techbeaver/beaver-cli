@@ -107,6 +107,8 @@ type Session struct {
 	Token    string
 	Profile  string
 	Resolved *config.Resolved
+	// Scopes are what the stored credential was granted, empty when it does not record them.
+	Scopes []string
 }
 
 // Authenticate loads the stored credential, refreshing it when the access
@@ -162,6 +164,7 @@ func (e *Env) Authenticate(ctx context.Context) (*Session, error) {
 		Token:    tok.AccessToken,
 		Profile:  resolved.Profile,
 		Resolved: resolved,
+		Scopes:   tok.Scopes,
 	}, nil
 }
 

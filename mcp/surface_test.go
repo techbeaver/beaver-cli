@@ -66,7 +66,7 @@ func TestToolNamesAreStable(t *testing.T) {
 		"list_sandbox_plans": true, "get_sandbox_usage": true, "quote_sandbox_slots": true, "create_sandbox_checkout_link": true,
 		"list_sandbox_statements": true, "get_current_sandbox_statements": true, "get_sandbox_statement": true,
 		"list_sandboxes": true, "get_sandbox": true, "create_sandbox": true, "start_sandbox": true, "stop_sandbox": true,
-		"exec_in_sandbox": true, "get_sandbox_exec": true, "cancel_sandbox_exec": true, "read_sandbox_file": true, "write_sandbox_file": true, "list_sandbox_files": true,
+		"exec_in_sandbox": true, "get_sandbox_exec": true, "cancel_sandbox_exec": true, "read_sandbox_file": true, "write_sandbox_file": true, "list_sandbox_files": true, "recreate_sandbox": true,
 		"search": true, "fetch": true,
 	}
 	got := map[string]bool{}
@@ -112,7 +112,7 @@ func TestDestructiveToolsRequireADestroyScope(t *testing.T) {
 		}
 		// Annotated destructive so clients prompt; both are reversible (ADR 0017).
 		reversible := map[string]bool{"stop_app": true, "disable_db_extension": true,
-			// Flagged so a client asks first. Neither deletes a sandbox: destroying one is not an MCP tool here.
+			// Flagged so a client asks first. Neither deletes a sandbox: destroying one is not an MCP tool here (recreate_sandbox, which swaps one of the connection's own, has a destroy scope).
 			"exec_in_sandbox": true, "write_sandbox_file": true}
 		if reversible[spec.Name] {
 			continue

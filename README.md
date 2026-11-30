@@ -81,7 +81,8 @@ beaver sandbox add-slots quote SUBSCRIPTION_ID --slots 1
 
 beaver sandbox create "my box"                        # uses a free slot (a slot holds one sandbox, running or stopped), sends an Idempotency-Key
 beaver sandbox list | get ID | start ID | stop ID
-beaver sandbox destroy ID                             # needs your approval in a browser, like apps and databases
+beaver sandbox destroy ID                             # needs your approval in a browser, except a sandbox this sign in created itself
+beaver sandbox recreate ID                            # destroy one of your own and create a blank one on the same slot, no approval
 
 beaver sandbox exec ID -- python3 -c 'print(1)'       # stdout, stderr and the exit status are the command's own
 beaver sandbox exec ID --sh 'make test | tail' --timeout 5m --cwd /workspace/app --env CI=1
@@ -188,7 +189,8 @@ What the client can reach is decided by whoever starts the server, never by the 
 
 Sandboxes are covered by tools for plans, usage, monthly statements (`list_sandbox_statements`,
 `get_current_sandbox_statements`, `get_sandbox_statement`), buying, lifecycle, commands and files.
-Destroying a sandbox is not a tool: use `beaver sandbox destroy`.
+Destroying a sandbox is not a tool: use `beaver sandbox destroy`. `recreate_sandbox` swaps a sandbox this
+connection created itself for a fresh one in one call, with no approval link, and refuses any other.
 
 Servers and the dollar wallet are covered too, by `list_server_plans`, `quote_server_order`,
 `order_server` and `create_wallet_topup_link`. An agent can never pay. A naira server order returns a

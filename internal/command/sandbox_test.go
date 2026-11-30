@@ -457,6 +457,7 @@ func sandboxInvocations(t *testing.T) map[string][]string {
 		"start":               {"sandbox", "start", testSandbox},
 		"stop":                {"sandbox", "stop", testSandbox},
 		"destroy":             {"sandbox", "destroy", testSandbox, "--yes"},
+		"recreate":            {"sandbox", "recreate", testSandbox, "--yes"},
 		"exec":                {"sandbox", "exec", testSandbox, "--no-stdin", "--", "ls"},
 		"exec-status":         {"sandbox", "exec-status", testSandbox, testExec},
 		"exec-cancel":         {"sandbox", "exec-cancel", testSandbox, testExec},
@@ -666,7 +667,7 @@ func TestSandboxCommandsRunConcurrentlyWithoutSharedState(t *testing.T) {
 	errs := make(chan error, 256)
 	for i := 0; i < 8; i++ {
 		for name, args := range sandboxInvocations(t) {
-			if name == "destroy" {
+			if name == "destroy" || name == "recreate" {
 				continue
 			}
 			wg.Add(1)

@@ -62,7 +62,7 @@ func TestRouteMatcherBoundaries(t *testing.T) {
 
 func TestEverySandboxCommandOnlyCallsRoutesTokensMayUse(t *testing.T) {
 	for name, args := range sandboxInvocations(t) {
-		if name == "destroy" {
+		if name == "destroy" || name == "recreate" {
 			continue
 		}
 		t.Run(name, func(t *testing.T) {

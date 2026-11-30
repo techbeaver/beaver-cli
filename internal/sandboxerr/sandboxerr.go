@@ -167,7 +167,7 @@ var fallbacks = map[string]string{
 	"sandbox_too_many_open_payments": "Too many sandbox payments are waiting to be completed. Finish or let them expire, then try again.",
 	"sandbox_credit_not_supported":   "Sandboxes cannot be paid for with credit.",
 	"no_free_slot":                   "Every slot is in use. Stop a running sandbox to start another one, destroy one to create a new one, or buy more slots with beaver sandbox buy.",
-	"sandbox_slot_holds_stopped":     "Each slot holds one sandbox, running or stopped, and every slot holds one. Start or destroy a stopped sandbox, or buy more slots with beaver sandbox buy.",
+	"sandbox_slot_holds_stopped":     "Each slot holds one sandbox, running or stopped, and every slot holds one. Start or destroy a stopped sandbox (beaver sandbox recreate swaps one this sign in created for a fresh one, with no approval), or buy more slots with beaver sandbox buy.",
 	"sandbox_not_running":            "That sandbox is not running. Start it with beaver sandbox start.",
 	"sandbox_quarantined":            "That sandbox is quarantined and cannot be used. Contact support.",
 	"sandbox_agent_unreachable":      "The sandbox did not answer. Try again in a moment; if it keeps failing, stop and start it.",

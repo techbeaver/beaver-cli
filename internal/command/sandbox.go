@@ -31,7 +31,7 @@ func newSandboxCommand(env *Env) *cobra.Command {
 			"connection's permissions, or run beaver auth login --scope sandbox:read,sandbox:write.\n" +
 			"sandbox:exec runs commands, sandbox:files moves files, sandbox:destroy asks for deletion.\n" +
 			"Creating or starting on a by-the-hour subscription needs billing:spend, which no sign in can hold.\n" +
-			"Destroying always needs your approval in a browser.",
+			"Destroying needs your approval in a browser, except for a sandbox this same sign in created (see destroy, recreate).",
 	}
 	cmd.AddCommand(
 		newSandboxPlansCommand(env),
@@ -47,6 +47,7 @@ func newSandboxCommand(env *Env) *cobra.Command {
 		newSandboxTransitionCommand(env, "start", "Start a stopped sandbox"),
 		newSandboxTransitionCommand(env, "stop", "Stop a sandbox and keep its disk"),
 		newSandboxDestroyCommand(env),
+		newSandboxRecreateCommand(env),
 		newSandboxExecCommand(env),
 		newSandboxExecStatusCommand(env),
 		newSandboxExecCancelCommand(env),
